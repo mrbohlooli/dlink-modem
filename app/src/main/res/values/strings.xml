@@ -1,0 +1,12 @@
+<resources>
+    <string name="app_name">D-Link Modem Tool</string>
+    <string name="username">نام کاربری</string>
+    <string name="password">رمز عبور</string>
+    <string name="save">ذخیره اعتبار</string>
+    <string name="login">ورود به مودم</string>
+    <string name="modem_info">اطلاعات مودم</string>
+    <string name="guidance">راهنمایی</string>
+    <string name="status_good">وضعیت خوب است</string>
+    <string name="status_warning">نیاز به بررسی است</string>
+    <string name="status_bad">تغییر آن توصیه می‌شود</string>
+</resources>
