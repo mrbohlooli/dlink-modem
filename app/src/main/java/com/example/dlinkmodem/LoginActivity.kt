@@ -6,23 +6,29 @@ import android.widget.Button
 import android.widget.EditText
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 class LoginActivity : AppCompatActivity() {
 
     private lateinit var credentialManager: CredentialManager
+    private lateinit var settings: ModemSettings
+    private val scope = CoroutineScope(Dispatchers.Main)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_login)
 
         credentialManager = CredentialManager(this)
+        settings = ModemSettings.fromPreferences(this)
 
         val etUsername: EditText = findViewById(R.id.etUsername)
         val etPassword: EditText = findViewById(R.id.etPassword)
         val btnSave: Button = findViewById(R.id.btnSave)
         val btnLogin: Button = findViewById(R.id.btnLogin)
 
-        // بارگذاری اعتبار ذخیره‌شده (اگر وجود داشته باشد)
         etUsername.setText(credentialManager.getSavedUsername() ?: "")
         etPassword.setText(credentialManager.getSavedPassword() ?: "")
 
@@ -38,32 +44,45 @@ class LoginActivity : AppCompatActivity() {
             val username = etUsername.text.toString()
             val password = etPassword.text.toString()
             if (username.isBlank() || password.isBlank()) {
-                Toast.makeText(this, "لطفاً نام کاربری و رمز را وارد کنید", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, getString(R.string.enter_credentials), Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
 
-            // TODO: پیاده‌سازی واقعی ورود به مودم D-Link
-            // مثال کلی (باید بر اساس مدل مودم اصلاح شود):
-            /*
-            val client = ModemClient("http://192.168.1.1")
-            val response = client.login(username, password)
-            if (response?.isSuccessful == true) {
-                val page = client.getPage("/status.html") // مسیر صفحه وضعیت مودم
-                val html = page?.body()?.string() ?: ""
-                val intent = Intent(this, ModemInfoActivity::class.java).apply {
-                    putExtra("html", html)
-                }
-                startActivity(intent)
-            } else {
-                Toast.makeText(this, "ورود ناموفق بود", Toast.LENGTH_SHORT).show()
-            }
-            */
+            scope.launch {
+                try {
+                    val client = ModemClient(settings)
+                    val response = client.login(username, password)
 
-            Toast.makeText(
-                this,
-                "برای فعال‌سازی واقعی scavenger مودم، لطفاً مدل مودم و ساختار HTML را به برنامه‌نویس بدهید.",
-                Toast.LENGTH_LONG
-            ).show()
+                    if (response?.isSuccessful != true) {
+                        scope.launch {
+                            Toast.makeText(this@LoginActivity, getString(R.string.login_failed), Toast.LENGTH_SHORT).show()
+                        }
+                        return@launch
+                    }
+
+                    val statusResponse = client.getStatusPage()
+                    val html = statusResponse?.body()?.string() ?: ""
+                    if (html.isBlank()) {
+                        scope.launch {
+                            Toast.makeText(this@LoginActivity, getString(R.string.fetch_failed), Toast.LENGTH_SHORT).show()
+                        }
+                        return@launch
+                    }
+
+                    val info = ModemParser.parseInfo(html, settings)
+
+                    val intent = Intent(this@LoginActivity, ModemInfoActivity::class.java).apply {
+                        putExtra("modem_info", info)
+                        putExtra("settings", settings)
+                    }
+                    startActivity(intent)
+
+                } catch (e: Exception) {
+                    scope.launch {
+                        Toast.makeText(this@LoginActivity, "خطا: ${e.message}", Toast.LENGTH_LONG).show()
+                    }
+                }
+            }
         }
     }
 }

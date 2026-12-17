@@ -6,14 +6,14 @@ import androidx.security.crypto.MasterKeys
 
 /**
  * ذخیره امن نام کاربری و رمز عبور مودم با استفاده از EncryptedSharedPreferences.
- * مقادیر در ذخیره امن اندروید (Keystore) رمزگذاری می‌شوند.
+ * مقادیر در Keystore اندروید رمزگذاری می‌شوند.
  */
 class CredentialManager(private val context: Context) {
 
     private val prefs by lazy {
         val masterKeyAlias = MasterKeys.getOrCreate(MasterKeys.AES256_GCM_SPEC)
         EncryptedSharedPreferences.create(
-            "dlink_modem_prefs",
+            "dlink_modem_credentials",
             masterKeyAlias,
             context,
             EncryptedSharedPreferences.PrefKeyEncryptionScheme.AES256_SIV,

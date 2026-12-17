@@ -43,4 +43,11 @@
         android:layout_height="wrap_content"
         android:text="@string/login" />
 
+    <Button
+        android:id="@+id/btnSettings"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="تنظیمات مودم"
+        android:layout_marginTop="16dp" />
+
 </LinearLayout>

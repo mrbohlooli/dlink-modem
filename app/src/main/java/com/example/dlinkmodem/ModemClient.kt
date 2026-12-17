@@ -6,31 +6,30 @@ import okhttp3.Request
 import okhttp3.Response
 
 /**
- * کلاینت ساده برای ارسال درخواست به صفحات وب مودم D-Link.
- * NOTE: این کلاس یک شروع است؛ باید بر اساس مدل مودم تنظیم شود
- * (مثال: کوکی، سشن، فرم‌های لاگین و مسیر صفحات).
+ * کلاینت HTTP برای ارتباط با صفحات وب مودم D-Link.
+ * تمام آدرس‌ها و مسیرها از ModemSettings می‌آیند تا برای هر مدل قابل تغییر باشد.
  */
-class ModemClient(private val baseUrl: String) {
+class ModemClient(private val settings: ModemSettings) {
 
     private val client = OkHttpClient()
 
     fun login(username: String, password: String): Response? {
         val formBody = FormBody.Builder()
-            .add("username", username)   // نام فیلد‌ها ممکن است متفاوت باشد
-            .add("password", password)
+            .add(settings.usernameField, username)
+            .add(settings.passwordField, password)
             .build()
 
         val request = Request.Builder()
-            .url("$baseUrl/login")        // مسیر لاگین مودم (مثلاً http://192.168.1.1/login)
+            .url("${settings.baseUrl}${settings.loginPath}")
             .post(formBody)
             .build()
 
         return client.newCall(request).execute()
     }
 
-    fun getPage(path: String): Response? {
+    fun getStatusPage(): Response? {
         val request = Request.Builder()
-            .url("$baseUrl$path")         // مسیر اطلاعات مودم (مثلاً /status.html یا /wan.html)
+            .url("${settings.baseUrl}${settings.statusPath}")
             .get()
             .build()
         return client.newCall(request).execute()

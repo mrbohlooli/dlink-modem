@@ -16,15 +16,17 @@ class ModemInfoActivity : AppCompatActivity() {
 
         container = findViewById(R.id.containerInfo)
 
-        val html = intent.getStringExtra("html") ?: ""
-        val info = ModemParser.parseInfo(html)
+        val info: ModemInfo? = intent.getSerializableExtra("modem_info") as? ModemInfo
+        if (info == null) {
+            finish()
+            return
+        }
 
-        // سطرهای نمونه (باید با ModemParser و مدل واقعی مودم پر شود)
         val rows = listOf(
-            ModemGuidance("کانال", info.channel, GuidanceLevel.GOOD, getString(R.string.status_good)),
-            ModemGuidance("فرکانس", info.frequency, GuidanceLevel.GOOD, getString(R.string.status_good)),
-            ModemGuidance("SNR", info.snr, GuidanceLevel.WARNING, getString(R.string.status_warning)),
-            ModemGuidance("قدرت", info.power, GuidanceLevel.BAD, getString(R.string.status_bad))
+            GuidanceEngine.evaluateChannel(info.channel),
+            GuidanceEngine.evaluateFrequency(info.frequency),
+            GuidanceEngine.evaluateSnr(info.snr),
+            GuidanceEngine.evaluatePower(info.power)
         )
 
         for (row in rows) {
@@ -42,6 +44,7 @@ class ModemInfoActivity : AppCompatActivity() {
         tv.setTextColor(ContextCompat.getColor(this, color))
         tv.text = "${row.label}: ${row.value ?: "نامشخص"}\n${row.advice}"
         tv.textSize = 16f
+        tv.setPadding(0, 8, 0, 16)
         container.addView(tv)
     }
 }

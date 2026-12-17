@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <PreferenceCategory android:title="@string/pref_category_connection">
+        <EditTextPreference
+            android:key="modem_ip"
+            android:title="@string/pref_modem_ip"
+            android:summary="@string/pref_modem_ip_summary"
+            android:defaultValue="http://192.168.1.1"
+            android:inputType="textUri" />
+        <EditTextPreference
+            android:key="login_path"
+            android:title="@string/pref_login_path"
+            android:summary="@string/pref_login_path_summary"
+            android:defaultValue="/login.html"
+            android:inputType="textUri" />
+        <EditTextPreference
+            android:key="status_path"
+            android:title="@string/pref_status_path"
+            android:summary="@string/pref_status_path_summary"
+            android:defaultValue="/status.html"
+            android:inputType="textUri" />
+    </PreferenceCategory>
+
+    <PreferenceCategory android:title="@string/pref_category_fields">
+        <EditTextPreference
+            android:key="username_field"
+            android:title="@string/pref_username_field"
+            android:summary="@string/pref_username_field_summary"
+            android:defaultValue="username"
+            android:inputType="text" />
+        <EditTextPreference
+            android:key="password_field"
+            android:title="@string/pref_password_field"
+            android:summary="@string/pref_password_field_summary"
+            android:defaultValue="password"
+            android:inputType="text" />
+    </PreferenceCategory>
+
+    <PreferenceCategory android:title="@string/pref_category_selectors">
+        <EditTextPreference
+            android:key="selector_channel"
+            android:title="@string/pref_channel_selector"
+            android:summary="@string/pref_channel_selector_summary"
+            android:defaultValue="td.channel"
+            android:inputType="text" />
+        <EditTextPreference
+            android:key="selector_frequency"
+            android:title="@string/pref_frequency_selector"
+            android:summary="@string/pref_frequency_selector_summary"
+            android:defaultValue="td.frequency"
+            android:inputType="text" />
+        <EditTextPreference
+            android:key="selector_snr"
+            android:title="@string/pref_snr_selector"
+            android:summary="@string/pref_snr_selector_summary"
+            android:defaultValue="td.snr"
+            android:inputType="text" />
+        <EditTextPreference
+            android:key="selector_power"
+            android:title="@string/pref_power_selector"
+            android:summary="@string/pref_power_selector_summary"
+            android:defaultValue="td.power"
+            android:inputType="text" />
+    </PreferenceCategory>
+
+</PreferenceScreen>

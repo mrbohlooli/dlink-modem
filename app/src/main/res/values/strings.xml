@@ -1,5 +1,7 @@
 <resources>
     <string name="app_name">D-Link Modem Tool</string>
+
+    <!-- Login -->
     <string name="username">نام کاربری</string>
     <string name="password">رمز عبور</string>
     <string name="save">ذخیره اعتبار</string>
@@ -9,4 +11,31 @@
     <string name="status_good">وضعیت خوب است</string>
     <string name="status_warning">نیاز به بررسی است</string>
     <string name="status_bad">تغییر آن توصیه می‌شود</string>
+    <string name="enter_credentials">لطفاً نام کاربری و رمز را وارد کنید</string>
+    <string name="login_failed">ورود ناموفق بود</string>
+    <string name="fetch_failed">دریافت اطلاعات ناموفق بود</string>
+
+    <!-- Settings -->
+    <string name="settings_title">تنظیمات مودم</string>
+    <string name="pref_category_connection">اتصال</string>
+    <string name="pref_modem_ip">آدرس IP مودم</string>
+    <string name="pref_modem_ip_summary">مثال: http://192.168.1.1</string>
+    <string name="pref_login_path">مسیر صفحه لاگین</string>
+    <string name="pref_login_path_summary">مثال: /login.html</string>
+    <string name="pref_status_path">مسیر صفحه وضعیت</string>
+    <string name="pref_status_path_summary">مثال: /status.html یا /wan.html</string>
+    <string name="pref_category_fields">نام فیلدها</string>
+    <string name="pref_username_field">نام فیلد نام کاربری</string>
+    <string name="pref_username_field_summary">مثال: username یا uid</string>
+    <string name="pref_password_field">نام فیلد رمز عبور</string>
+    <string name="pref_password_field_summary">مثال: password یا pwd</string>
+    <string name="pref_category_selectors">انتخابگرهای HTML (CSS)</string>
+    <string name="pref_channel_selector">انتخابگر کانال</string>
+    <string name="pref_channel_selector_summary">مثال: td.channel</string>
+    <string name="pref_frequency_selector">انتخابگر فرکانس</string>
+    <string name="pref_frequency_selector_summary">مثال: td.frequency</string>
+    <string name="pref_snr_selector">انتخابگر SNR</string>
+    <string name="pref_snr_selector_summary">مثال: td.snr</string>
+    <string name="pref_power_selector">انتخابگر قدرت سیگنال</string>
+    <string name="pref_power_selector_summary">مثال: td.power</string>
 </resources>
